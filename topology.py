@@ -68,12 +68,16 @@ def createTopology():
     r3.cmd('ip route add 10.0.1.0/30 via 10.0.3.1')
     r3.cmd('ip route add 10.0.2.0/24 via 10.0.3.1')
     
-    info('*** Topologi berhasil dibuat!\n')
+    info('*** Menampilkan konfigurasi interface (ifconfig)\n')
+    for host in [r1, r2, r3, h1, h2, h3]:
+        info(f'\n=== {host.name} ===\n')
+        info(host.cmd('ifconfig'))
+    
+    info('\n*** Topologi berhasil dibuat!\n')
     info('*** Gunakan perintah berikut untuk testing:\n')
     info('    h1 ping h2\n')
     info('    h1 ping h3\n')
-    info('    pingall\n')
-    info('\n')
+    info('    pingall\n\n')
     
     CLI(net)
     
